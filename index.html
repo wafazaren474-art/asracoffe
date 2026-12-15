@@ -74,7 +74,7 @@
         <a href="#menu" class="bg-espresso hover:bg-roast text-cream font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
           Menu &amp; Harga
         </a>
-        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20ingin%20pesan%20minuman." target="_blank" class="bg-caramel hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+        <a href="https://wa.me/6282393504639?text=Halo%20Kopi%20Senja,%20saya%20ingin%20pesan%20minuman." target="_blank" class="bg-caramel hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
           Pesan via WhatsApp
         </a>
       </div>
@@ -180,55 +180,65 @@
   </footer>
 
   <script>
+    const fallbackImage =
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80";
+
     const menuItems = [
       {
         id: 1,
         name: "Espresso Gayo",
         category: "espresso",
         price: "Rp18.000",
-        desc: "Single origin Gayo dengan body tebal dan sentuhan cokelat gelap."
+        desc: "Single origin Gayo dengan body tebal dan sentuhan cokelat gelap.",
+        image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 2,
         name: "Caffe Latte",
         category: "espresso",
         price: "Rp25.000",
-        desc: "Espresso seimbang dengan susu steamed yang lembut dan creamy."
+        desc: "Espresso seimbang dengan susu steamed yang lembut dan creamy.",
+        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 3,
         name: "Kopi Susu Senja",
         category: "espresso",
         price: "Rp22.000",
-        desc: "Perpaduan espresso, susu segar, dan gula aren pilihan."
+        desc: "Perpaduan espresso, susu segar, dan gula aren pilihan.",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 4,
         name: "V60 Kintamani",
         category: "manual",
         price: "Rp24.000",
-        desc: "Seduhan manual dengan karakter clean dan aroma citrus segar."
+        desc: "Seduhan manual dengan karakter clean dan aroma citrus segar.",
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 5,
         name: "Japanese Iced Coffee",
         category: "manual",
         price: "Rp26.000",
-        desc: "Diseduh panas langsung ke atas es untuk rasa buah yang tajam."
+        desc: "Diseduh panas langsung ke atas es untuk rasa buah yang tajam.",
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 6,
         name: "Matcha Latte",
         category: "non-kopi",
         price: "Rp25.000",
-        desc: "Bubuk matcha pilihan dipadukan dengan susu segar dingin atau hangat."
+        desc: "Bubuk matcha pilihan dipadukan dengan susu segar dingin atau hangat.",
+        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 7,
         name: "Dark Chocolate",
         category: "non-kopi",
         price: "Rp23.000",
-        desc: "Cokelat pekat manis pas untuk teman santai tanpa kafein kopi."
+        desc: "Cokelat pekat manis pas untuk teman santai tanpa kafein kopi.",
+        image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80"
       }
     ];
 
@@ -246,17 +256,35 @@
       menuGrid.innerHTML = filtered
         .map(
           (item) => `
-          <article class="bg-white/90 rounded-2xl p-5 shadow-md border border-amber-100 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h4 class="text-lg font-bold text-espresso">${item.name}</h4>
-                <span class="text-sm font-bold text-caramel">${item.price}</span>
-              </div>
-              <p class="text-sm text-roast/80 leading-relaxed">${item.desc}</p>
+          <article class="bg-white/95 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition border border-amber-100 flex flex-col justify-between group">
+            <div class="relative h-48 overflow-hidden bg-mochaSoft">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackImage}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-3 left-3 text-xs font-semibold uppercase tracking-wider bg-espresso/85 text-cream px-3 py-1 rounded-full backdrop-blur-sm">
+                ${item.category}
+              </span>
             </div>
-            <span class="mt-4 inline-block w-fit text-xs font-semibold uppercase tracking-wider bg-mochaSoft text-roast px-3 py-1 rounded-full">
-              ${item.category}
-            </span>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h4 class="text-lg font-bold text-espresso">${item.name}</h4>
+                  <span class="text-sm font-extrabold text-caramel whitespace-nowrap">${item.price}</span>
+                </div>
+                <p class="text-sm text-roast/80 leading-relaxed">${item.desc}</p>
+              </div>
+              <a
+                href="https://wa.me/6282393504639?text=${encodeURIComponent(`Halo Kopi Senja, saya ingin pesan ${item.name} (${item.price}).`)}"
+                target="_blank"
+                class="mt-4 inline-flex items-center justify-center w-full bg-mochaSoft hover:bg-caramel text-espresso hover:text-white font-semibold text-sm py-2.5 rounded-xl transition"
+              >
+                Pesan Menu Ini
+              </a>
+            </div>
           </article>
         `
         )
@@ -283,6 +311,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
-Sekarang cukup buka `index.html` di browser, maka semua menu dan tombol filter (`Semua`, `Espresso Based`, `Manual Brew`, `Non-Kopi`) langsung aktif[cite: 1]. Ada daftar menu atau harga asli kedai yang mau langsung dimasukkan ke array `menuItems`?
